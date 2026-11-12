@@ -31,8 +31,8 @@ struct Storage : NoCopy
 	void Destroy()
 	{
 		gAssert(mCreated);
-		mCreated = false;
 		mValue.~taType();
+		mCreated = false;
 	}
 
 	force_inline constexpr bool			 IsCreated() const				{ return mCreated; }
