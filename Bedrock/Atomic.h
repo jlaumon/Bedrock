@@ -205,7 +205,9 @@ typename Atomic<taType>::ValueType Atomic<taType>::Add(ValueType inValue, Memory
 template <typename taType>
 typename Atomic<taType>::ValueType Atomic<taType>::Sub(ValueType inValue, MemoryOrder inOrder) requires cIsIntegral<taType> && (!cIsSame<taType, bool>)
 {
-	return Add(-inValue, inOrder);
+	// If taType is unsigned, using unary minus will probably trigger a warning.
+	// Doing zero minus value does the same thing but avoids the warning!
+	return Add(0 - inValue, inOrder);
 }
 
 

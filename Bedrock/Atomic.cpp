@@ -60,6 +60,15 @@ REGISTER_TEST("AtomicInt32")
 };
 
 
+REGISTER_TEST("AtomicUInt32")
+{
+	Atomic<uint32> atomic;
+
+	sTestAtomic(atomic, MemoryOrder::Relaxed, 1, 9999);
+	sTestAtomic(atomic, MemoryOrder::SeqCst, 1, 9999);
+};
+
+
 REGISTER_TEST("AtomicInt8")
 {
 	AtomicInt8 atomic;
