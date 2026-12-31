@@ -12,6 +12,9 @@ template<class T> constexpr bool cIsEnum  = __is_enum(T);
 // Equivalent to std::is_union
 template<class T> constexpr bool cIsUnion = __is_union(T);
 
+// Equivalent to std::is_aggregate
+template<class T> constexpr bool cIsAggregate = __is_aggregate(T);
+
 // Equivalent to std::is_move_constructible
 template<class T> constexpr bool cIsMoveConstructible = __is_constructible(T, T);
 
