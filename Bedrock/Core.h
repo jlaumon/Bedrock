@@ -180,7 +180,8 @@ constexpr int64 gGetNextPow2(int64 inValue)
 
 // Some useful C std function replacements to avoid an include or because the real ones aren't constexpr.
 force_inline constexpr int gStrLen(const char* inString)								{ return (int)__builtin_strlen(inString); }
-force_inline constexpr int gMemCmp(const void* inPtrA, const void* inPtrB, int inSize)	{ return __builtin_memcmp(inPtrA, inPtrB, inSize); }
+force_inline constexpr int gMemCmp(const char* inPtrA, const char* inPtrB, int inSize)	{ return __builtin_memcmp(inPtrA, inPtrB, inSize); }
+force_inline int		   gMemCmp(const void* inPtrA, const void* inPtrB, int inSize)	{ return __builtin_memcmp(inPtrA, inPtrB, inSize); }
 extern "C" void* __cdecl   memcpy(void* inDest, void const* inSource, size_t inSize);
 extern "C" void* __cdecl   memmove(void* inDest, void const* inSource, size_t inSize);
 force_inline void		   gMemCopy(void* inDest, const void* inSource, int inSize)		{ memcpy(inDest, inSource, inSize); }
